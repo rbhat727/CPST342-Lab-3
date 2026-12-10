@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -58,9 +59,46 @@
                             <td>{{this.item_count}}</td>
                             <td class="actions">
                                 <!-- TODO (Lab 3 - Step 2): add your Update form/button here -->
+                                <button type="button" class="btn btn-warning btn-sm"
+                                        onclick="toggleEditForm('{{this.itemID}}')">
+                                    Update
+                                </button>
+
                                 <form action="/delete_item" method="POST">
                                     <button name="deleterecord" type="submit" class="btn btn-danger btn-sm"
                                             value="{{this.itemID}}">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <!-- Update form (hidden until Update is clicked) -->
+                        <tr id="edit-row-{{this.itemID}}" style="display: none;">
+                            <td colspan="3">
+                                <form action="/update_item" method="POST">
+                                    <input type="hidden" name="itemID" value="{{this.itemID}}">
+
+                                    <div class="form-group">
+                                        <label for="item_name_{{this.itemID}}">Grocery item</label>
+                                        <input type="text" id="item_name_{{this.itemID}}"
+                                               name="item_name" class="form-control"
+                                               value="{{this.item_name}}" maxlength="100" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="item_count_{{this.itemID}}">Quantity</label>
+                                        <input type="number" id="item_count_{{this.itemID}}"
+                                               name="item_count" class="form-control"
+                                               value="{{this.item_count}}" min="1" step="1" required>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success btn-sm">
+                                        Save Changes
+                                    </button>
+
+                                    <button type="button" class="btn btn-secondary btn-sm"
+                                            onclick="toggleEditForm('{{this.itemID}}')">
+                                        Cancel
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -73,5 +111,17 @@
                 </table>
             </div>
         </main>
+
+        <script>
+            function toggleEditForm(itemID) {
+                const editRow = document.getElementById('edit-row-' + itemID);
+
+                if (editRow.style.display === 'none') {
+                    editRow.style.display = 'table-row';
+                } else {
+                    editRow.style.display = 'none';
+                }
+            }
+        </script>
     </body>
 </html>

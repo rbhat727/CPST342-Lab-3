@@ -1,4 +1,4 @@
-// Name: [YOUR NAME HERE]
+// Name: Riddik Bhat
 // Course: CPST342 - Lab 3
 
 const path = require('path');
@@ -99,6 +99,41 @@ app.post('/delete_item', async (req, res, next) => {
 });
 
 // TODO (Lab 3 - Step 4): add your update route(s) here.
+
+// Update an existing grocery item
+
+app.post('/update_item', async (req, res, next) => {
+  try {
+    const itemID = parseId(req.body.itemID);
+
+    if (!itemID) {
+      return await renderIndex(res, {
+        status: 400,
+        errors: ['Invalid item selected.']
+      });
+    }
+
+    const { errors, item } = validateItem(req.body);
+
+    if (errors.length) {
+      return await renderIndex(res, {
+        status: 400,
+        errors
+      });
+    }
+
+    await dbOperations.updateItem(
+      itemID,
+      item.item_name,
+      item.item_count
+    );
+
+    res.redirect('/');
+  } catch (err) {
+    next(err);
+  }
+});
+
 
 /* ---------------------- Error handling ---------------------- */
 
